@@ -1,0 +1,13 @@
+ErrorDocument 404 /404.html
+Options -Indexes
+
+RewriteEngine On
+# Stari naslov angleške strani
+RewriteRule ^taxi-bled-lake(/.*)?$ https://gotaxi.si/en/ [L,R=301]
+# Vedno HTTPS in brez www
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://gotaxi.si%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} ^www\.gotaxi\.si$ [NC]
+RewriteRule ^ https://gotaxi.si%{REQUEST_URI} [L,R=301]
+# Stara stran o piškotkih
+RewriteRule ^piskotki-taxi/?$ /zasebnost.html [L,R=301]
