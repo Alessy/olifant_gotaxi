@@ -110,7 +110,6 @@ form :is(input,select,textarea):focus-visible{outline:4px solid var(--oranzna);o
 .poslji{display:flex;flex-wrap:wrap;gap:.75rem}
 .stanje{margin-top:1rem;font-weight:600;min-height:1.6em}
 .stanje[data-s=napaka]{color:var(--napaka)}
-.sporocilo small{display:block;margin-top:.5rem;font-size:var(--t-1);color:var(--siva)}
 .sms{display:none}
 @media (pointer:coarse){.sms{display:inline-flex}.eposta:not(:hover){background:none;color:var(--crna)}}
 
