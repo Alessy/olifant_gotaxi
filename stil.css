@@ -66,7 +66,7 @@ button{cursor:pointer}
 .konec{fill:var(--bela);stroke:var(--crna);stroke-width:6}
 .konec.izbran{fill:var(--oranzna)}
 @media (prefers-reduced-motion:no-preference){
-  .cesta{animation:pot 1.5s cubic-bezier(.5,0,.15,1) both}
+  .cesta{animation:pot 4s cubic-bezier(.4,0,.4,1) both}
 }
 @keyframes pot{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 
@@ -123,21 +123,25 @@ form :is(input,select,textarea):focus-visible{outline:4px solid var(--oranzna);o
 /* Kontakt */
 .kontakt{background:var(--oranzna);padding:var(--sekcija) var(--rob) 2rem;overflow:hidden}
 .kontakt h2{font-size:var(--t2);letter-spacing:-.025em}
-.velika{display:inline-flex;align-items:center;gap:.35em;margin-top:.9rem;font-size:clamp(2.25rem,5vw,4rem);font-weight:900;letter-spacing:-.035em;line-height:1;text-decoration:none;white-space:nowrap}
-.velika .ik{width:.95em;height:.95em;margin-top:-.16em}
+.velika{display:inline-flex;align-items:center;gap:.35em;margin-top:1.4rem;font-size:clamp(2.25rem,5vw,4rem);font-weight:900;letter-spacing:-.035em;line-height:1;text-decoration:none;white-space:nowrap}
+.kontakt .ik{box-sizing:border-box;flex:none;border-radius:50%;background:var(--crna);color:var(--bela);overflow:visible;margin:0}
+.velika .ik{--d:max(1.25em,3.25rem);width:var(--d);height:var(--d);margin-top:-.17em;padding:calc(var(--d)*.2) calc(var(--d)*.23) calc(var(--d)*.22) calc(var(--d)*.19)}
+@media (max-width:359px){.velika .ik{--d:1.25em}}
 .velika:hover{color:var(--bela)}
 .podatki{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2.25rem 2rem;margin-top:2.75rem}
-.podatki h3{margin-bottom:.35rem}
-.z-ikono{display:grid;grid-template-columns:1.3em minmax(0,1fr);column-gap:.6em;justify-items:start}
-.z-ikono .ik{margin-top:.15em}
+.podatki h3{margin-bottom:.75rem}
+.z-ikono{display:grid;grid-template-columns:3rem minmax(0,1fr);column-gap:.9rem;align-items:center;justify-items:start;text-decoration:none}
+.z-ikono+.z-ikono{margin-top:.6rem}
+a.z-ikono span{text-decoration:underline;text-decoration-thickness:.1em;text-underline-offset:.2em}
+a.z-ikono:hover span{text-decoration-thickness:.18em}
+.z-ikono .ik{width:3rem;height:3rem;padding:.6rem;align-self:start}
+.z-ikono .ik-ura{padding:.3rem}
 @media (max-width:1000px){.podatki{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:500px){.podatki{grid-template-columns:minmax(0,1fr);gap:1.75rem}}
 .podatki h3{font-size:var(--t0);font-weight:800;letter-spacing:0;line-height:1.4}
 .podatki p{line-height:1.6}
 .drobno{display:flex;flex-wrap:wrap;gap:.25rem 2rem;margin-top:clamp(3rem,6vw,5rem);font-size:var(--t-1)}
 
-/* Vrstica za klic na telefonu */
-.vrstica{display:none}
 
 @media (max-width:1100px){.glava nav{display:none}}
 @media (max-width:860px){
@@ -159,12 +163,6 @@ form :is(input,select,textarea):focus-visible{outline:4px solid var(--oranzna);o
   .narocilo,.pred{grid-template-columns:minmax(0,1fr)}
   .narocilo header{grid-row:auto}.narocilo form,.sporocilo{grid-column:1}
   .poslji .gumb{flex:1 1 100%}
-  .kontakt{padding-bottom:7rem}
-  .vrstica{position:fixed;inset:auto 0 0;z-index:5;display:grid;grid-template-columns:1fr 1fr;background:var(--crna);color:var(--bela);padding-bottom:env(safe-area-inset-bottom);transform:translateY(100%);visibility:hidden;transition:transform .2s,visibility .2s}
-  .vrstica.vidna{transform:none;visibility:visible}
-  .vrstica a{display:grid;place-items:center;min-height:3.75rem;padding-top:.2rem;font-weight:800;text-decoration:none}
-  .vrstica a:first-child{background:var(--bela);color:var(--crna);border-top:3px solid var(--crna)}
-  .vrstica a:focus-visible{outline-color:var(--oranzna);outline-offset:-5px}
 }
 @media (max-width:460px){.p2,.p3{grid-column:span 6}.p3.pol{grid-column:span 3}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -184,8 +182,6 @@ form :is(input,select,textarea):focus-visible{outline:4px solid var(--oranzna);o
 .gumb .ik{margin:-.2em .55em 0 0}
 label>.ik:first-child{margin-right:.45em}
 .izbira .ik{margin-left:.1rem}
-.vrstica a{grid-auto-flow:column;justify-content:center;gap:.55em}
-.vrstica .ik{margin-top:-.2em}
 .pred dl>div{--krog:6rem;display:grid;grid-template-columns:var(--krog) minmax(0,1fr);column-gap:1.75rem}
 .pred dt{align-self:end}
 .pred dl .ik{width:var(--krog);height:var(--krog);grid-row:1/3;box-sizing:border-box;padding:calc(var(--krog)*.2);overflow:visible;border-radius:50%;background:var(--oranzna)}

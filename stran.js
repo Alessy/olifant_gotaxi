@@ -156,7 +156,4 @@
 
   const z = new Date(), danes = new Date(z - z.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
   f.datum.min = f.povratek_datum.min = danes;
-
-  /* Vrstica za klic je vidna, kadar gumba na naslovnici nista */
-  new IntersectionObserver(([v]) => $('.vrstica').classList.toggle('vidna', !v.isIntersecting)).observe($('.dejanja'));
 })();
