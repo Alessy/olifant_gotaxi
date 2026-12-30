@@ -9,5 +9,28 @@ RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://gotaxi.si%{REQUEST_URI} [L,R=301]
 RewriteCond %{HTTP_HOST} ^www\.gotaxi\.si$ [NC]
 RewriteRule ^ https://gotaxi.si%{REQUEST_URI} [L,R=301]
+# Ena sama različica naslova: brez index.html
+RewriteCond %{THE_REQUEST} \s/+(en/)?index\.html[\s?] [NC]
+RewriteRule ^(en/)?index\.html$ https://gotaxi.si/$1 [L,R=301,NC]
 # Stara stran o piškotkih
 RewriteRule ^piskotki-taxi/?$ /zasebnost.html [L,R=301]
+
+# Pravilne vrste datotek
+AddType font/woff2 .woff2
+AddType image/svg+xml .svg
+
+# Stiskanje besedilnih datotek
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/xml image/svg+xml
+</IfModule>
+
+# Koliko časa si brskalnik zapomni datoteke
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/css "access plus 1 day"
+ExpiresByType text/javascript "access plus 1 day"
+ExpiresByType application/javascript "access plus 1 day"
+ExpiresByType image/png "access plus 1 week"
+ExpiresByType image/svg+xml "access plus 1 week"
+ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
