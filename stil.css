@@ -39,13 +39,12 @@ button{cursor:pointer}
 /* Naslovnica: zemljevid na reliefu Alp in Jadrana, izračunanem v isti projekciji kot ceste */
 .naslovnica{position:relative;isolation:isolate;background:var(--dolina);min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
 .glava{display:flex;align-items:center;gap:1.75rem;padding:1.25rem var(--rob)}
-.znak{display:inline-flex;align-items:center;margin-right:auto;font-weight:800;font-size:1.75rem;line-height:1;letter-spacing:-.02em;text-decoration:none}
-.znak svg{width:1.5em;height:1.5em;margin:0 .06em 0 .22em;flex:none}
-.znak span{padding-top:.14em}
+.znak{display:block;margin-right:auto}
+.znak svg{display:block;height:2.75rem;width:auto}
+@media (max-width:360px){.znak svg{height:2.3rem}}
 .glava nav{display:flex;gap:1.75rem}
 .glava nav a,.glava .jezik{font-weight:600;text-decoration:none}
 .glava a:not(.znak):hover{text-decoration:underline;text-decoration-thickness:2px}
-.glava .tel{font-weight:800;font-size:var(--t1);text-decoration:none;white-space:nowrap}
 
 .kam{flex:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1rem,3vw,3rem);align-items:center;padding:0 var(--rob) 2.5rem}
 .kam h1{font-size:var(--t4);letter-spacing:-.05em;line-height:.88}
@@ -146,7 +145,6 @@ a.z-ikono:hover span{text-decoration-thickness:.18em}
 @media (max-width:860px){
   .naslovnica{min-height:0}
   .glava{gap:1.25rem;padding-block:1rem}
-  .glava .tel{display:none}
   .kam{grid-template-columns:minmax(0,1fr);gap:1.5rem;padding-top:1rem}
   .kam h1{font-size:clamp(3.5rem,18.5vw,7rem)}
   .kam .uvod{margin-top:1rem;font-size:var(--t0)}
